@@ -1,4 +1,4 @@
-const CACHE_NAME = 'meters-feet-v1';
+const CACHE_NAME = 'inches-feet-v1';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',

@@ -1,7 +1,7 @@
 {
-  "name": "Meters to Feet Converter",
-  "short_name": "Meters to Feet",
-  "description": "Precise and elegant conversion between meters and feet with visual guides.",
+  "name": "Inches to Feet Converter",
+  "short_name": "Inches to Feet",
+  "description": "Precise and elegant conversion between inches and feet with visual guides.",
   "id": "/index.html?source=pwa",
   "start_url": "/index.html?source=pwa",
   "scope": "/",
@@ -52,14 +52,14 @@
       "sizes": "487x818",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Meters and Feet conversion on mobile device"
+      "label": "Inches and Feet conversion on mobile device"
     },
     {
       "src": "/screenshot-desktop.png",
       "sizes": "1024x518",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Meters and Feet conversion on desktop"
+      "label": "Inches and Feet conversion on desktop"
     }
   ],
   "prefer_related_applications": false,

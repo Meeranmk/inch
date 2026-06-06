@@ -1,1 +1,1 @@
-export type ConversionMode = 'm_to_ft' | 'ft_to_m';
+export type ConversionMode = 'in_to_ft' | 'ft_to_in';

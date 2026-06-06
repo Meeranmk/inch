@@ -12,42 +12,42 @@ import {
 } from 'lucide-react';
 import { ConversionMode } from './types';
 import {
-  metersToFeet,
-  feetToMeters
+  inchesToFeet,
+  feetToInches
 } from './utils';
 
 export default function App() {
-  // Unit conversion mode: meters to feet or feet to meters
-  const [mode, setMode] = useState<ConversionMode>('m_to_ft');
+  // Unit conversion mode: inches to feet or feet to inches
+  const [mode, setMode] = useState<ConversionMode>('in_to_ft');
 
   // Input states stored as strings to allow natural typing
-  const [metersInput, setMetersInput] = useState<string>('');
+  const [inchesInput, setInchesInput] = useState<string>('');
   const [feetInput, setFeetInput] = useState<string>('');
 
   // Interactive copy feedback feedback
   const [copied, setCopied] = useState<boolean>(false);
 
   // Parse safety checks
-  const parsedMeters = Math.max(0, parseFloat(metersInput) || 0);
+  const parsedInches = Math.max(0, parseFloat(inchesInput) || 0);
   const parsedFeet = Math.max(0, parseFloat(feetInput) || 0);
 
   // Computed Values
-  let finalMeters = 0;
+  let finalInches = 0;
   let finalFeet = 0;
 
-  if (mode === 'm_to_ft') {
-    finalMeters = parsedMeters;
-    finalFeet = metersToFeet(parsedMeters);
+  if (mode === 'in_to_ft') {
+    finalInches = parsedInches;
+    finalFeet = inchesToFeet(parsedInches);
   } else {
-    finalMeters = feetToMeters(parsedFeet);
+    finalInches = feetToInches(parsedFeet);
     finalFeet = parsedFeet;
   }
 
   // Helper adjustment triggers for responsive design
-  const adjustMeters = (amount: number) => {
-    const nextVal = Math.max(0, parsedMeters + amount);
+  const adjustInches = (amount: number) => {
+    const nextVal = Math.max(0, parsedInches + amount);
     // Format to 2 decimal places to avoid float precision artifacts
-    setMetersInput(parseFloat(nextVal.toFixed(2)).toString());
+    setInchesInput(parseFloat(nextVal.toFixed(2)).toString());
   };
 
   const adjustFeet = (amount: number) => {
@@ -58,34 +58,34 @@ export default function App() {
 
   // Safe Mode Toggle inputs without losing general scale
   const toggleMode = () => {
-    if (mode === 'm_to_ft') {
-      if (!metersInput.trim()) {
+    if (mode === 'in_to_ft') {
+      if (!inchesInput.trim()) {
         setFeetInput('');
       } else {
-        const convertedFt = metersToFeet(parsedMeters);
+        const convertedFt = inchesToFeet(parsedInches);
         setFeetInput(convertedFt.toFixed(2));
       }
-      setMode('ft_to_m');
+      setMode('ft_to_in');
     } else {
       if (!feetInput.trim()) {
-        setMetersInput('');
+        setInchesInput('');
       } else {
-        const convertedMeters = feetToMeters(parsedFeet);
-        setMetersInput(convertedMeters.toFixed(2));
+        const convertedInches = feetToInches(parsedFeet);
+        setInchesInput(convertedInches.toFixed(2));
       }
-      setMode('m_to_ft');
+      setMode('in_to_ft');
     }
   };
 
   // Perform clipboard copy
   const handleCopyText = () => {
     if (!navigator.clipboard) return;
-    const isEmpty = mode === 'm_to_ft' ? !metersInput.trim() : !feetInput.trim();
+    const isEmpty = mode === 'in_to_ft' ? !inchesInput.trim() : !feetInput.trim();
     if (isEmpty) return; // Don't copy empty states
 
-    const txt = mode === 'm_to_ft'
-      ? `${metersInput}m = ${finalFeet.toFixed(2)} ft`
-      : `${feetInput} ft = ${finalMeters.toFixed(2)}m`;
+    const txt = mode === 'in_to_ft'
+      ? `${inchesInput} in = ${finalFeet.toFixed(2)} ft`
+      : `${feetInput} ft = ${finalInches.toFixed(2)} in`;
 
     navigator.clipboard.writeText(txt).then(() => {
       setCopied(true);
@@ -95,8 +95,8 @@ export default function App() {
 
   // Preset reset values to empty string
   const handleReset = () => {
-    if (mode === 'm_to_ft') {
-      setMetersInput('');
+    if (mode === 'in_to_ft') {
+      setInchesInput('');
     } else {
       setFeetInput('');
     }
@@ -115,7 +115,7 @@ export default function App() {
             </div>
             <div className="text-left">
               <h1 className="font-display font-black text-lg leading-tight tracking-tight">
-                Meters ⇄ Feet
+                Inches ⇄ Feet
               </h1>
             </div>
           </div>
@@ -144,21 +144,21 @@ export default function App() {
           </div>
 
           <AnimatePresence mode="wait">
-            {mode === 'm_to_ft' ? (
+            {mode === 'in_to_ft' ? (
               <motion.div
-                key="m_to_ft_controls"
+                key="in_to_ft_controls"
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.12 }}
                 className="space-y-4"
               >
-                {/* Meter Incrementor Box */}
+                {/* Inches Incrementor Box */}
                 <div className="flex items-center gap-2 bg-slate-50 rounded-2xl p-2 border border-slate-100">
                   <button
-                    onClick={() => adjustMeters(-0.1)}
+                    onClick={() => adjustInches(-1)}
                     className="w-12 h-12 bg-white active:bg-slate-100 rounded-xl flex items-center justify-center text-slate-600 border border-slate-200/60 shadow-2xs cursor-pointer select-none touch-manipulation"
-                    id="dec-meters-btn"
+                    id="dec-inches-btn"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -168,19 +168,19 @@ export default function App() {
                       type="number"
                       step="0.01"
                       min="0"
-                      value={metersInput}
-                      onChange={(e) => setMetersInput(e.target.value)}
+                      value={inchesInput}
+                      onChange={(e) => setInchesInput(e.target.value)}
                       className="w-full bg-transparent text-center text-3xl font-extrabold text-slate-900 border-none outline-hidden focus:ring-0 font-mono"
                       placeholder="0.00"
-                      id="meters-mobile-input"
+                      id="inches-mobile-input"
                     />
-                    <div className="text-[10px] text-slate-400 font-bold block">METERS (m)</div>
+                    <div className="text-[10px] text-slate-400 font-bold block">INCHES (in)</div>
                   </div>
 
                   <button
-                    onClick={() => adjustMeters(0.1)}
+                    onClick={() => adjustInches(1)}
                     className="w-12 h-12 bg-white active:bg-slate-100 rounded-xl flex items-center justify-center text-slate-600 border border-slate-200/60 shadow-2xs cursor-pointer select-none touch-manipulation"
-                    id="inc-meters-btn"
+                    id="inc-inches-btn"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -188,7 +188,7 @@ export default function App() {
               </motion.div>
             ) : (
               <motion.div
-                key="ft_to_m_controls"
+                key="ft_to_in_controls"
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
@@ -198,7 +198,7 @@ export default function App() {
                 {/* Feet Incrementor Box */}
                 <div className="flex items-center gap-2 bg-slate-50 rounded-2xl p-2 border border-slate-100">
                   <button
-                    onClick={() => adjustFeet(-0.1)}
+                    onClick={() => adjustFeet(-1)}
                     className="w-12 h-12 bg-white active:bg-slate-100 rounded-xl flex items-center justify-center text-slate-600 border border-slate-200/60 shadow-2xs cursor-pointer select-none touch-manipulation"
                     id="dec-feet-btn"
                   >
@@ -220,7 +220,7 @@ export default function App() {
                   </div>
 
                   <button
-                    onClick={() => adjustFeet(0.1)}
+                    onClick={() => adjustFeet(1)}
                     className="w-12 h-12 bg-white active:bg-slate-100 rounded-xl flex items-center justify-center text-slate-600 border border-slate-200/60 shadow-2xs cursor-pointer select-none touch-manipulation"
                     id="inc-feet-btn"
                   >
@@ -270,26 +270,28 @@ export default function App() {
 
           {/* Core Simple Result display */}
           <div className="my-2 relative z-10">
-            {mode === 'm_to_ft' ? (
+            {mode === 'in_to_ft' ? (
               <div className="flex flex-col gap-1">
                 <div className="text-4xl font-extrabold font-display tracking-tight text-white flex items-baseline gap-1.5">
-                  <span>{!metersInput.trim() ? '—' : finalFeet.toFixed(2)}</span>
+                  <span>{!inchesInput.trim() ? '—' : finalFeet.toFixed(2)}</span>
                   <span className="text-xl text-indigo-300 font-normal">feet</span>
                 </div>
-                <div className="text-[10px] text-slate-400 font-mono mt-1">
-                  High precision: <span className="text-white font-semibold">{!metersInput.trim() ? '—' : `${finalFeet.toFixed(5)} ft`}</span>
+                <div className="text-[10px] text-slate-400 font-mono mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                  <span>High precision: <span className="text-white font-semibold">{!inchesInput.trim() ? '—' : `${finalFeet.toFixed(5)} ft`}</span></span>
+                  <span>Yards (yd): <span className="text-white font-semibold">{!inchesInput.trim() ? '—' : (finalFeet / 3).toFixed(3)}</span></span>
+                  <span>cm: <span className="text-white font-semibold">{!inchesInput.trim() ? '—' : (finalInches * 2.54).toFixed(1)}</span></span>
                 </div>
               </div>
             ) : (
               <div className="flex flex-col gap-1">
                 <div className="text-4xl font-extrabold font-display tracking-tight text-white flex items-baseline gap-1.5">
-                  <span>{!feetInput.trim() ? '—' : finalMeters.toFixed(2)}</span>
-                  <span className="text-xl text-indigo-300 font-normal">meters</span>
+                  <span>{!feetInput.trim() ? '—' : finalInches.toFixed(2)}</span>
+                  <span className="text-xl text-indigo-300 font-normal">inches</span>
                 </div>
                 <div className="text-[10px] text-slate-400 font-mono mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                  <span>High precision: <span className="text-white font-semibold">{!feetInput.trim() ? '—' : `${finalMeters.toFixed(5)} m`}</span></span>
-                  <span>cm: <span className="text-white font-semibold">{!feetInput.trim() ? '—' : (finalMeters * 100).toFixed(1)}</span></span>
-                  <span>mm: <span className="text-white font-semibold">{!feetInput.trim() ? '—' : (finalMeters * 1000).toFixed(0)}</span></span>
+                  <span>High precision: <span className="text-white font-semibold">{!feetInput.trim() ? '—' : `${finalInches.toFixed(5)} in`}</span></span>
+                  <span>Yards (yd): <span className="text-white font-semibold">{!feetInput.trim() ? '—' : (finalFeet / 3).toFixed(3)}</span></span>
+                  <span>cm: <span className="text-white font-semibold">{!feetInput.trim() ? '—' : (finalInches * 2.54).toFixed(1)}</span></span>
                 </div>
               </div>
             )}
@@ -304,12 +306,10 @@ export default function App() {
           className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-display font-bold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-xs hover:shadow-md transition-all duration-150 cursor-pointer"
         >
           <ArrowRightLeft className="w-4 h-4 text-indigo-200" />
-          <span>Switch to {mode === 'm_to_ft' ? 'Feet to Meters' : 'Meters to Feet'}</span>
+          <span>Switch to {mode === 'in_to_ft' ? 'Feet to Inches' : 'Inches to Feet'}</span>
         </button>
 
       </main>
-
-
 
     </div>
   );
